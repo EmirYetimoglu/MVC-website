@@ -1,0 +1,44 @@
+@model List<Department>
+@{
+    ViewData["Title"] = "Departments";
+}
+
+<div class="d-flex justify-content-between align-items-end mb-4">
+    <div>
+        <h1 class="h3 mb-1">Departments</h1>
+        <p class="text-muted mb-0">Create, edit and delete departments. Data is stored with Entity Framework Core.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Add department</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-light border">No departments yet. <a asp-action="Create">Add the first one.</a></div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="ps-3">Department</th>
+                    <th>Manager</th>
+                    <th class="text-end pe-3">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td class="ps-3 fw-semibold">@d.DepartmentName</td>
+                        <td>@d.ManagerName</td>
+                        <td class="text-end pe-3">
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@d.Id">Edit</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@d.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

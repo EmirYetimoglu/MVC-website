@@ -1,0 +1,15 @@
+@model Department
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+<div class="mb-3">
+    <label asp-for="DepartmentName" class="form-label"></label>
+    <input asp-for="DepartmentName" class="form-control" autofocus />
+    <span asp-validation-for="DepartmentName" class="text-danger small"></span>
+</div>
+
+<div class="mb-4">
+    <label asp-for="ManagerName" class="form-label"></label>
+    <input asp-for="ManagerName" class="form-control" />
+    <span asp-validation-for="ManagerName" class="text-danger small"></span>
+</div>

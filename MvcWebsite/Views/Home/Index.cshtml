@@ -1,0 +1,50 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+    var modules = new[]
+    {
+        (Title: "Departments", Controller: "Departments", Count: Model.Departments, Unit: "department",
+         Text: "Full CRUD with Entity Framework Core: list, add, edit and delete, with a duplicate-name check."),
+        (Title: "Volunteers", Controller: "Volunteers", Count: Model.Volunteers, Unit: "registration",
+         Text: "Registration form with checkboxes, radio buttons and custom validation (age and skills)."),
+        (Title: "Cars", Controller: "Cars", Count: Model.Cars, Unit: "car",
+         Text: "Strongly typed form with enum dropdown, range checks and a filter by car type."),
+        (Title: "Inventory", Controller: "Inventory", Count: Model.InventoryItems, Unit: "product",
+         Text: "Hardware store stock list with search, category filter and sorting done in the SQL query."),
+        (Title: "Job applications", Controller: "JobApplications", Count: Model.JobApplications, Unit: "application",
+         Text: "Application form with required consent checkboxes and a summary page after submitting."),
+    };
+}
+
+<section class="hero rounded-3 p-4 p-md-5 mb-4">
+    <h1 class="display-6 fw-semibold mb-2">ASP.NET Core MVC course project</h1>
+    <p class="lead mb-0">
+        A small website built while learning the MVC pattern: controllers, Razor views, model validation
+        and a database through Entity Framework Core.
+    </p>
+</section>
+
+<div class="row g-3">
+    @foreach (var m in modules)
+    {
+        <div class="col-md-6 col-lg-4">
+            <a class="card module-card h-100 text-decoration-none text-reset" asp-controller="@m.Controller" asp-action="Index">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-baseline mb-2">
+                        <h2 class="h5 mb-0">@m.Title</h2>
+                        <span class="badge bg-light text-dark border">@m.Count @m.Unit@(m.Count == 1 ? "" : "s")</span>
+                    </div>
+                    <p class="text-muted small mb-0">@m.Text</p>
+                </div>
+            </a>
+        </div>
+    }
+    <div class="col-md-6 col-lg-4">
+        <a class="card module-card h-100 text-decoration-none text-reset" asp-controller="Pages" asp-action="Tools">
+            <div class="card-body">
+                <h2 class="h5 mb-2">JS tools</h2>
+                <p class="text-muted small mb-0">Small client-side JavaScript exercises: an age check and a day-of-week lookup.</p>
+            </div>
+        </a>
+    </div>
+</div>

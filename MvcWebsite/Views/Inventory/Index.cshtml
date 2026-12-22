@@ -1,0 +1,107 @@
+@model InventoryIndexViewModel
+@{
+    ViewData["Title"] = "Inventory";
+    var sorts = new[]
+    {
+        (Value: "name", Text: "Name (A–Z)"),
+        (Value: "price_asc", Text: "Price (low to high)"),
+        (Value: "price_desc", Text: "Price (high to low)"),
+        (Value: "stock", Text: "Stock (low first)")
+    };
+}
+
+<div class="mb-4">
+    <h1 class="h3 mb-1">Hardware store inventory</h1>
+    <p class="text-muted mb-0">Search by product name or item code, filter by category and sort. The filtering runs in the database query.</p>
+</div>
+
+<form method="get" asp-action="Index" class="card shadow-sm mb-3">
+    <div class="card-body row g-2 align-items-end">
+        <div class="col-md-4">
+            <label for="search" class="form-label small text-muted mb-1">Search</label>
+            <input type="search" id="search" name="search" value="@Model.Search" class="form-control" placeholder="e.g. drill or H12" />
+        </div>
+        <div class="col-md-3">
+            <label for="category" class="form-label small text-muted mb-1">Category</label>
+            <select id="category" name="category" class="form-select">
+                <option value="">All categories</option>
+                @foreach (var c in Model.Categories)
+                {
+                    <option value="@c" selected="@(c == Model.Category)">@c</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="sort" class="form-label small text-muted mb-1">Sort by</label>
+            <select id="sort" name="sort" class="form-select">
+                @foreach (var s in sorts)
+                {
+                    <option value="@s.Value" selected="@(s.Value == Model.Sort)">@s.Text</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2 d-flex flex-column gap-2">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="inStockOnly" name="inStockOnly" value="true" checked="@Model.InStockOnly" />
+                <label class="form-check-label small" for="inStockOnly">In stock only</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Apply</button>
+        </div>
+    </div>
+</form>
+
+<div class="d-flex flex-wrap gap-3 small text-muted mb-2">
+    <span><strong class="text-dark">@Model.Items.Count</strong> products</span>
+    <span><strong class="text-dark">@Model.TotalUnits</strong> units in stock</span>
+    <span>Stock value <strong class="text-dark">₺@Model.StockValue.ToString("N2")</strong></span>
+    @if (!string.IsNullOrEmpty(Model.Search) || !string.IsNullOrEmpty(Model.Category) || Model.InStockOnly)
+    {
+        <a asp-action="Index">Clear filters</a>
+    }
+</div>
+
+@if (Model.Items.Count == 0)
+{
+    <div class="alert alert-light border">No products match your search.</div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="ps-3">Product</th>
+                    <th>Item code</th>
+                    <th>Category</th>
+                    <th class="text-end">Price</th>
+                    <th class="text-end pe-3">In stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td class="ps-3 fw-semibold">@item.Name</td>
+                        <td><code>@item.ItemCode</code></td>
+                        <td>@item.Category</td>
+                        <td class="text-end">₺@item.Price.ToString("N2")</td>
+                        <td class="text-end pe-3">
+                            @if (item.Stock == 0)
+                            {
+                                <span class="badge bg-danger">Out of stock</span>
+                            }
+                            else if (item.Stock < 10)
+                            {
+                                <span class="badge bg-warning text-dark">@item.Stock (low)</span>
+                            }
+                            else
+                            {
+                                @item.Stock
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

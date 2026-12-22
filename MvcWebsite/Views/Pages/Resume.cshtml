@@ -1,0 +1,73 @@
+@{
+    ViewData["Title"] = "Resume";
+    var skills = new[] { "SQL", "Python", "R", "Excel", "Power BI", "Tableau", "C# / ASP.NET Core MVC", "HTML & CSS", "Data visualization", "Requirements analysis" };
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card shadow-sm overflow-hidden">
+            <div class="resume-head p-4 p-md-5 d-flex align-items-center gap-4">
+                <div class="avatar" aria-hidden="true">EY</div>
+                <div>
+                    <h1 class="h2 mb-1">Emir Yetimoğlu</h1>
+                    <p class="mb-2">Management Information Systems graduate &middot; MSc Informatics student</p>
+                    <div class="d-flex gap-3 small">
+                        <a href="https://www.linkedin.com/in/emir-yetimo%C4%9Flu-01a371235/" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="https://github.com/EmirYetimoglu" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-4 p-md-5">
+                <div class="row g-5">
+                    <div class="col-md-7">
+                        <h2 class="h5 section-title">Education</h2>
+                        <div class="mb-3">
+                            <div class="fw-semibold">MSc in Informatics (thesis)</div>
+                            <div class="text-muted small">Istanbul University &middot; 2025 – present</div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="fw-semibold">BSc in Management Information Systems</div>
+                            <div class="text-muted small">Haliç University &middot; 2024</div>
+                        </div>
+
+                        <h2 class="h5 section-title">Experience</h2>
+                        <div class="mb-4">
+                            <div class="fw-semibold">Project Support Intern</div>
+                            <div class="text-muted small">Nebim &middot; Jul – Sep 2024</div>
+                        </div>
+
+                        <h2 class="h5 section-title">Projects</h2>
+                        <ul class="ps-3 mb-0">
+                            <li><a href="https://github.com/EmirYetimoglu/it-incident-sla-analysis" target="_blank" rel="noopener">IT Incident SLA Analysis</a> &mdash; SQL and Python analysis of 24,918 support incidents</li>
+                            <li>Traffic Light Detection &mdash; ASP.NET Core MVC app using a Roboflow object detection model</li>
+                            <li>This website &mdash; ASP.NET Core MVC with Entity Framework Core</li>
+                        </ul>
+                    </div>
+
+                    <div class="col-md-5">
+                        <h2 class="h5 section-title">Skills</h2>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            @foreach (var skill in skills)
+                            {
+                                <span class="badge rounded-pill bg-light text-dark border fw-normal">@skill</span>
+                            }
+                        </div>
+
+                        <h2 class="h5 section-title">Publication</h2>
+                        <p class="small mb-4">
+                            Research article on natural language processing,
+                            <a href="https://dergipark.org.tr/tr/pub/ajit-e/article/1560635" target="_blank" rel="noopener">AJIT-e</a>.
+                        </p>
+
+                        <h2 class="h5 section-title">Languages</h2>
+                        <ul class="list-unstyled small mb-0">
+                            <li>Turkish &mdash; native</li>
+                            <li>English</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

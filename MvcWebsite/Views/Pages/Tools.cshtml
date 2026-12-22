@@ -1,0 +1,81 @@
+@{
+    ViewData["Title"] = "JS tools";
+}
+
+<div class="mb-4">
+    <h1 class="h3 mb-1">JavaScript tools</h1>
+    <p class="text-muted mb-0">Two small exercises that run in the browser, with no request to the server.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Age check</h2>
+                <p class="text-muted small">For a shop that sells age-restricted products: enter the customer's age.</p>
+                <form id="ageForm" class="d-flex gap-2" novalidate>
+                    <input type="number" id="age" class="form-control" min="0" max="130" placeholder="Age" aria-label="Age" />
+                    <button type="submit" class="btn btn-primary text-nowrap">Check age</button>
+                </form>
+                <div id="ageResult" class="mt-3" role="status" aria-live="polite"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Day of the week</h2>
+                <p class="text-muted small">Enter a number from 1 to 7 to see the day, in English and Turkish.</p>
+                <form id="dayForm" class="d-flex gap-2" novalidate>
+                    <input type="number" id="day" class="form-control" min="1" max="7" placeholder="1–7" aria-label="Day number" />
+                    <button type="submit" class="btn btn-primary text-nowrap">Show day</button>
+                </form>
+                <div id="dayResult" class="mt-3" role="status" aria-live="polite"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function showResult(element, kind, text) {
+            element.className = 'mt-3 alert alert-' + kind + ' py-2 mb-0';
+            element.textContent = text;
+        }
+
+        document.getElementById('ageForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const value = document.getElementById('age').value.trim();
+            const result = document.getElementById('ageResult');
+            const age = Number(value);
+
+            if (value === '' || !Number.isInteger(age) || age < 0 || age > 130) {
+                showResult(result, 'warning', 'Please enter a whole number between 0 and 130.');
+            } else if (age >= 18) {
+                showResult(result, 'success', 'Customer is ' + age + ': you can sell it.');
+            } else {
+                showResult(result, 'danger', 'Customer is under 18: don\'t sell it.');
+            }
+        });
+
+        const days = [
+            ['Monday', 'Pazartesi'], ['Tuesday', 'Salı'], ['Wednesday', 'Çarşamba'], ['Thursday', 'Perşembe'],
+            ['Friday', 'Cuma'], ['Saturday', 'Cumartesi'], ['Sunday', 'Pazar']
+        ];
+
+        document.getElementById('dayForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const value = document.getElementById('day').value.trim();
+            const result = document.getElementById('dayResult');
+            const n = Number(value);
+
+            if (value === '' || !Number.isInteger(n) || n < 1 || n > 7) {
+                showResult(result, 'warning', 'There is no day for this number. Enter 1 to 7.');
+            } else {
+                const [en, tr] = days[n - 1];
+                showResult(result, 'info', n + ' → ' + en + ' (' + tr + ')');
+            }
+        });
+    </script>
+}

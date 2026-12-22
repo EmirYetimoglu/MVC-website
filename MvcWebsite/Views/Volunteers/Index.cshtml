@@ -1,0 +1,63 @@
+@model List<Volunteer>
+@{
+    ViewData["Title"] = "Volunteers";
+    var selected = ViewData["Availability"] as Availability?;
+}
+
+<div class="d-flex justify-content-between align-items-end mb-4">
+    <div>
+        <h1 class="h3 mb-1">Volunteers</h1>
+        <p class="text-muted mb-0">Everyone who registered through the volunteer form.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Register as a volunteer</a>
+</div>
+
+<div class="mb-3 d-flex flex-wrap gap-2">
+    <a class="btn btn-sm @(selected is null ? "btn-dark" : "btn-outline-secondary")" asp-action="Index">All</a>
+    @foreach (var option in Enum.GetValues<Availability>())
+    {
+        <a class="btn btn-sm @(selected == option ? "btn-dark" : "btn-outline-secondary")"
+           asp-action="Index" asp-route-availability="@option">@option.GetDisplayName()</a>
+    }
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-light border">No volunteers match this filter.</div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="ps-3">Name</th>
+                    <th>Skills</th>
+                    <th>Availability</th>
+                    <th>Contact</th>
+                    <th class="text-end pe-3">Registered</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var v in Model)
+                {
+                    <tr>
+                        <td class="ps-3">
+                            <a class="fw-semibold" asp-action="Details" asp-route-id="@v.Id">@v.FullName</a>
+                            <div class="small text-muted">@v.Email</div>
+                        </td>
+                        <td>
+                            @foreach (var skill in v.Skills.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                            {
+                                <span class="badge bg-light text-dark border me-1">@skill</span>
+                            }
+                        </td>
+                        <td>@v.Availability?.GetDisplayName()</td>
+                        <td>@v.PreferredContact</td>
+                        <td class="text-end pe-3 small">@v.RegisteredAt.ToString("d MMM yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

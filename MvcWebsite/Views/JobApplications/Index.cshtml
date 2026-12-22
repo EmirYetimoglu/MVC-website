@@ -1,0 +1,47 @@
+@model List<JobApplication>
+@{
+    ViewData["Title"] = "Job applications";
+}
+
+<div class="d-flex justify-content-between align-items-end mb-4">
+    <div>
+        <h1 class="h3 mb-1">Job applications</h1>
+        <p class="text-muted mb-0">Applications sent through the application form.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Apply now</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-light border">
+        No applications yet. <a asp-action="Create">Fill in the form</a> to see how it works.
+    </div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="ps-3">Applicant</th>
+                    <th>Job title</th>
+                    <th>Country</th>
+                    <th class="text-end">Desired salary</th>
+                    <th class="text-end pe-3">Submitted</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    <tr>
+                        <td class="ps-3"><a class="fw-semibold" asp-action="Details" asp-route-id="@a.Id">@a.FullName</a></td>
+                        <td>@a.JobTitle</td>
+                        <td>@a.Country</td>
+                        <td class="text-end">₺@a.DesiredSalary?.ToString("N0")</td>
+                        <td class="text-end pe-3 small">@a.SubmittedAt.ToString("d MMM yyyy, HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,0 +1,90 @@
+@model Volunteer
+@{
+    ViewData["Title"] = "Volunteer registration";
+}
+
+<div class="banner rounded-3 p-4 mb-4">
+    <h1 class="h3 mb-1">Volunteer registration</h1>
+    <p class="mb-0">Tell us a little about yourself and how you'd like to help.</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="FullName" class="form-label"></label>
+                            <input asp-for="FullName" class="form-control" />
+                            <span asp-validation-for="FullName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="PhoneNumber" class="form-label"></label>
+                            <input asp-for="PhoneNumber" class="form-control" placeholder="+90 5xx xxx xx xx" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="DateOfBirth" class="form-label"></label>
+                            <input asp-for="DateOfBirth" class="form-control" />
+                            <span asp-validation-for="DateOfBirth" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Address" class="form-label">Address <span class="text-muted small">(optional)</span></label>
+                            <input asp-for="Address" class="form-control" />
+                            <span asp-validation-for="Address" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <span class="form-label d-block">Skills</span>
+                            @foreach (var skill in Volunteer.SkillOptions)
+                            {
+                                var id = "skill-" + skill.ToLowerInvariant();
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="SelectedSkills" value="@skill" id="@id"
+                                           checked="@Model.SelectedSkills.Contains(skill)" />
+                                    <label class="form-check-label" for="@id">@skill</label>
+                                </div>
+                            }
+                            <div><span asp-validation-for="SelectedSkills" class="text-danger small"></span></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Availability" class="form-label"></label>
+                            <select asp-for="Availability" asp-items="Html.GetEnumSelectList<Availability>()" class="form-select">
+                                <option value="">Choose…</option>
+                            </select>
+                            <span asp-validation-for="Availability" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <span class="form-label d-block">Preferred contact</span>
+                            @foreach (var method in Enum.GetValues<ContactMethod>())
+                            {
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" asp-for="PreferredContact" value="@method" id="contact-@method" />
+                                    <label class="form-check-label" for="contact-@method">@method</label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+                    <button type="submit" class="btn btn-primary">Register</button>
+                    <a class="btn btn-link" asp-action="Index">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

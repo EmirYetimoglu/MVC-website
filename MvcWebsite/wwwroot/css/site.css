@@ -1,0 +1,104 @@
+html {
+  font-size: 15px;
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 64px;
+  background: #f6f7f9;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  line-height: 56px;
+  font-size: 0.85rem;
+  background: #fff;
+}
+
+.navbar .nav-link.active {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Home */
+.hero {
+  background: linear-gradient(120deg, #1d3557 0%, #2a6f97 100%);
+  color: #fff;
+}
+
+.hero .lead {
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 46rem;
+}
+
+.module-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border-color: #e3e6ea;
+}
+
+.module-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+}
+
+/* Volunteer form banner */
+.banner {
+  background: linear-gradient(120deg, #2a9d8f 0%, #4fb3a6 100%);
+  color: #fff;
+}
+
+/* Tables */
+.table > :not(caption) > * > * {
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+.card > .table {
+  border-radius: 0.375rem;
+  overflow: hidden;
+}
+
+/* Resume */
+.resume-head {
+  background: #1d3557;
+  color: #fff;
+}
+
+.resume-head a {
+  color: #a8dadc;
+}
+
+.avatar {
+  flex: 0 0 auto;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  font-weight: 600;
+  background: #a8dadc;
+  color: #1d3557;
+}
+
+.section-title {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6c757d;
+  border-bottom: 1px solid #e3e6ea;
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.field-validation-error {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.input-validation-error {
+  border-color: #dc3545;
+}
